@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти - SSD Диски</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info-section {
+      padding: 2rem;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transition: border-color 0.3s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .contact-card-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-detail:last-child {
+      border-bottom: none;
+    }
+
+    .detail-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(0,212,255,0.08);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-value {
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .detail-value a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .detail-value a:hover {
+      color: var(--accent2);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.9rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--accent), #0088bb);
+      color: #000;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      color: #000;
+    }
+
+    .map-section {
+      margin-top: 3rem;
+      padding: 3rem 2rem;
+      background: var(--bg-card2);
+    }
+
+    .map-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 968px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-particles" id="particles"></div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">💿 SSD<span>Диски</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Головна</a></li>
+      <li><a href="about.html">Про автора</a></li>
+      <li><a href="ssd.html">Що таке SSD</a></li>
+      <li><a href="benefits.html">Переваги SSD</a></li>
+      <li><a href="works.html">Мої роботи</a></li>
+      <li><a href="contact.html" class="active">Контакти</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-content">
+  <header style="min-height: 50vh;">
+    <div class="grid-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span>Контакти</span>
+      </h1>
+      <p class="hero-subtitle">
+        Зв'яжіться зі мною для отримання додаткової інформації про дослідження або співпраці
+      </p>
+    </div>
+  </header>
+
+  <div class="contact-container reveal">
+    <div class="contact-info-section">
+      <div class="section-label">Зв'язок</div>
+      <h2 class="section-title">Контактна інформація</h2>
+      
+      <div class="contact-card">
+        <div class="contact-card-title">
+          <div class="contact-card-icon">👤</div>
+          <span>Особиста інформація</span>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="detail-icon">👨‍💻</div>
+          <div class="detail-content">
+            <div class="detail-label">Ім'я</div>
+            <div class="detail-value">Богдан Синюк</div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="detail-icon">📧</div>
+          <div class="detail-content">
+            <div class="detail-label">Email</div>
+            <div class="detail-value"><a href="mailto:your.email@example.com">sinukb2009@gmail.com</a></div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="detail-icon">📱</div>
+          <div class="detail-content">
+            <div class="detail-label">Телефон</div>
+            <div class="detail-value"><a href="tel:+380123456789">+380684694662</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-title">
+          <div class="contact-card-icon">🎓</div>
+          <span>Навчальний заклад</span>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="detail-icon">🏫</div>
+          <div class="detail-content">
+            <div class="detail-label">Коледж</div>
+            <div class="detail-value">Коледж Мистецтва та архітекрути №1</div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="detail-icon">📚</div>
+          <div class="detail-content">
+            <div class="detail-label">Кафедра</div>
+            <div class="detail-value">Інформаційні технології</div>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <div class="detail-icon">📍</div>
+          <div class="detail-content">
+            <div class="detail-label">Адреса</div>
+            <div class="detail-value">Степана Бандери 69</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-title">
+          <div class="contact-card-icon">🌐</div>
+          <span>Соціальні мережі</span>
+        </div>
+        
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">📘</a>
+          <a href="#" class="social-link" title="LinkedIn">💼</a>
+          <a href="#" class="social-link" title="GitHub">💻</a>
+          <a href="#" class="social-link" title="Instagram">📷</a>
+          <a href="#" class="social-link" title="Twitter">🐦</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-section">
+      <div class="section-label">Надіслати</div>
+      <h2 class="section-title">Форма зворотнього зв'язку</h2>
+      
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Ваше ім'я</label>
+          <input type="text" id="name" class="form-input" placeholder="Іван Іваненко" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" class="form-input" placeholder="example@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="subject">Тема</label>
+          <input type="text" id="subject" class="form-input" placeholder="Питання щодо дослідження" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="message">Повідомлення</label>
+          <textarea id="message" class="form-textarea" placeholder="Ваше повідомлення..." required></textarea>
+        </div>
+        
+        <button type="submit" class="form-submit">Надіслати повідомлення →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="map-section reveal">
+    <div class="map-container">
+      <div class="section-label">Локація</div>
+      <h2 class="section-title">Де мене знайти</h2>
+      <p class="section-desc">Університет розташований у центрі міста</p>
+      <div class="map-placeholder">
+        🗺️
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Дипломна робота · 2026 · Кафедра інформаційних технологій</p>
+</footer>
+
+<script>
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+    if (Math.random() > 0.5) p.style.background = '#ff6b35';
+    container.appendChild(p);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    alert('Дякуємо за ваше повідомлення! Я зв\'яжуся з вами найближчим часом.');
+    event.target.reset();
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мої роботи - SSD Диски</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+    }
+
+    .work-thumbnail {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,58,237,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .work-thumbnail video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-content {
+      padding: 2rem;
+    }
+
+    .work-type {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .work-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .work-description {
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .work-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .work-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 0.8rem 1.5rem;
+      background: linear-gradient(135deg, var(--accent), #0088bb);
+      color: #000;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 0.8rem 1.5rem;
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent);
+    }
+
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10000;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .video-modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-container {
+      position: relative;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .video-container video {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      transition: transform 0.2s;
+    }
+
+    .close-modal:hover {
+      transform: scale(1.1);
+    }
+
+    .presentation-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .presentation-gallery img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-btn {
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .gallery-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .gallery-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      color: #fff;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .stats-section {
+      background: var(--bg-card2);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .stat-box {
+      padding: 2rem;
+    }
+
+    .stat-number {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-particles" id="particles"></div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">💿 SSD<span>Диски</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Головна</a></li>
+      <li><a href="about.html">Про автора</a></li>
+      <li><a href="ssd.html">Що таке SSD</a></li>
+      <li><a href="benefits.html">Переваги SSD</a></li>
+      <li><a href="works.html" class="active">Мої роботи</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-content">
+  <header style="min-height: 50vh;">
+    <div class="grid-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Мої
+        <span>Роботи</span>
+      </h1>
+      <p class="hero-subtitle">
+        Комплексне дослідження технології SSD включає різноманітні матеріали: відео, інфографіку, буклет та презентації
+      </p>
+    </div>
+  </header>
+
+  <div class="works-grid reveal">
+    <div class="work-card">
+      <div class="work-thumbnail">
+        <video muted loop autoplay>
+          <source src="img/видео.mp4" type="video/mp4">
+          🎬
+        </video>
+      </div>
+      <div class="work-content">
+        <div class="work-type">Відео</div>
+        <h3 class="work-title">Навчальне відео про SSD</h3>
+        <p class="work-description">
+          Детальне відео-дослідження технології твердотільних накопичувачів, принципів їх роботи та переваг над HDD.
+        </p>
+        <div class="work-meta">
+          <div class="meta-item">
+            <div class="meta-icon">⏱️</div>
+            <span>5-7 хвилин</span>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">📹</div>
+            <span>Full HD</span>
+          </div>
+        </div>
+        <div class="work-actions">
+          <button class="btn-primary" onclick="openVideo()">
+            ▶️ Переглянути відео
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumbnail">
+        <img src="img/буклет.png" alt="Буклет SSD">
+      </div>
+      <div class="work-content">
+        <div class="work-type">Буклет</div>
+        <h3 class="work-title">Інформаційний буклет</h3>
+        <p class="work-description">
+          Друкований матеріал з ключовою інформацією про SSD, призначений для швидкого ознайомлення з технологією.
+        </p>
+        <div class="work-meta">
+          <div class="meta-item">
+            <div class="meta-icon">📏</div>
+            <span>A4, 2 сторони</span>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">🎨</div>
+            <span>PNG</span>
+          </div>
+        </div>
+        <div class="work-actions">
+          <button class="btn-primary" onclick="openBooklet()">
+            👁️ Переглянути буклет (2 сторони)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumbnail">
+        <img src="img/реферат-превью.png" alt="Реферат SSD">
+      </div>
+      <div class="work-content">
+        <div class="work-type">Реферат</div>
+        <h3 class="work-title">Дипломний реферат</h3>
+        <p class="work-description">
+          Повний науковий реферат на тему "SSD диски, історія та розвиток" з детальним описом технології та її еволюції.
+        </p>
+        <div class="work-meta">
+          <div class="meta-item">
+            <div class="meta-icon">📄</div>
+            <span>20 сторінок</span>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">💾</div>
+            <span>PDF</span>
+          </div>
+        </div>
+        <div class="work-actions">
+          <button class="btn-primary" onclick="openReferat()">
+            👁️ Переглянути реферат (20 стор.)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumbnail">
+        <img src="img/презентація-слайд-1.png" alt="Презентація SSD">
+      </div>
+      <div class="work-content">
+        <div class="work-type">Презентація</div>
+        <h3 class="work-title">Презентація PowerPoint</h3>
+        <p class="work-description">
+          Професійна презентація з детальним розглядом технології SSD, призначена для захисту дипломної роботи.
+        </p>
+        <div class="work-meta">
+          <div class="meta-item">
+            <div class="meta-icon">📑</div>
+            <span>20+ слайдів</span>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">💾</div>
+            <span>Зображення</span>
+          </div>
+        </div>
+        <div class="work-actions">
+          <button class="btn-primary" onclick="openPresentation()">
+            👁️ Переглянути слайди
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-section reveal">
+    <div class="section-label">Статистика</div>
+    <h2 class="section-title">Результати дослідження</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">50+</div>
+        <div class="stat-text">Джерел інформації</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">5</div>
+        <div class="stat-text">Типів матеріалів</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100+</div>
+        <div class="stat-text">Годин роботи</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">20</div>
+        <div class="stat-text">Сторінок реферату</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-content reveal">
+      <div class="section-label">Зв'яжіться</div>
+      <h2 class="cta-title">Маєте питання?</h2>
+      <p class="cta-sub">Зв'яжіться зі мною для отримання додаткової інформації про дослідження</p>
+      <a href="contact.html" class="cta-btn">Контакти →</a>
+    </div>
+  </div>
+</div>
+
+<div class="video-modal" id="videoModal">
+  <div class="video-container">
+    <button class="close-modal" onclick="closeVideo()">✕</button>
+    <video id="videoPlayer" controls>
+      <source src="img/видео.mp4" type="video/mp4">
+      Ваш браузер не підтримує відео.
+    </video>
+  </div>
+</div>
+
+<div class="video-modal" id="imageModal">
+  <div class="video-container">
+    <button class="close-modal" onclick="closeImage()">✕</button>
+    <img id="imageViewer" style="width: 100%; max-width: 1200px; border-radius: 8px;" src="" alt="Перегляд зображення">
+  </div>
+</div>
+
+<div class="video-modal" id="bookletModal">
+  <div class="video-container" style="max-width: 90%;">
+    <button class="close-modal" onclick="closeBooklet()">✕</button>
+    <div class="slide-counter" id="bookletCounter">Сторінка 1 з 2</div>
+    <div class="presentation-gallery" id="bookletGallery">
+      <img src="img/буклет.png" alt="Буклет - Сторінка 1">
+      <img src="img/буклет1.png" alt="Буклет - Сторінка 2">
+    </div>
+  </div>
+</div>
+
+<div class="video-modal" id="referatModal">
+  <div class="video-container" style="max-width: 90%;">
+    <button class="close-modal" onclick="closeReferat()">✕</button>
+    <div class="slide-counter" id="referatCounter">Сторінок: 3 з 20</div>
+    <div class="presentation-gallery" id="referatGallery">
+      <img src="img/реферат-сторінка-1.png" alt="Реферат - Сторінка 1">
+      <img src="img/реферат-сторінка-2.png" alt="Реферат - Сторінка 2">
+      <img src="img/реферат-сторінка-3.png" alt="Реферат - Сторінка 3">
+      <p style="color: #fff; text-align: center; padding: 2rem; font-size: 1.1rem;">
+        📄 Повний реферат (20 сторінок) можна завантажити у форматі PDF
+      </p>
+      <button class="btn-primary" onclick="downloadPDF()" style="max-width: 400px; margin: 0 auto;">
+        ⬇ Завантажити повний PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="video-modal" id="presentationModal">
+  <div class="video-container" style="max-width: 90%;">
+    <button class="close-modal" onclick="closePresentation()">✕</button>
+    <div class="slide-counter" id="slideCounter">Слайд 1 з 1</div>
+    <div class="presentation-gallery" id="presentationGallery">
+      <!-- Слайди будуть додані через JavaScript -->
+      <img src="img/презентація-слайд-1.png" alt="Слайд 1">
+      <img src="img/презентація-слайд-2.png" alt="Слайд 2">
+      <img src="img/презентація-слайд-3.png" alt="Слайд 3">
+      <!-- Додай сюди всі свої слайди -->
+    </div>
+  </div>
+</div>
+
+<div class="video-modal" id="pdfModal">
+  <div class="video-container" style="max-width: 90%; height: 90vh;">
+    <button class="close-modal" onclick="closePDF()">✕</button>
+    <iframe id="pdfViewer" style="width: 100%; height: 100%; border: none; border-radius: 8px;" src=""></iframe>
+  </div>
+</div>
+
+<footer>
+  <p>Дипломна робота · 2026 · Кафедра інформаційних технологій</p>
+</footer>
+
+<script>
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+    if (Math.random() > 0.5) p.style.background = '#ff6b35';
+    container.appendChild(p);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function openVideo() {
+    document.getElementById('videoModal').classList.add('active');
+    document.getElementById('videoPlayer').play();
+  }
+
+  function closeVideo() {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('videoPlayer');
+    modal.classList.remove('active');
+    video.pause();
+    video.currentTime = 0;
+  }
+
+  function openImage(imagePath) {
+    const modal = document.getElementById('imageModal');
+    const img = document.getElementById('imageViewer');
+    img.src = imagePath;
+    modal.classList.add('active');
+  }
+
+  function closeImage() {
+    const modal = document.getElementById('imageModal');
+    modal.classList.remove('active');
+  }
+
+  function openBooklet() {
+    const modal = document.getElementById('bookletModal');
+    modal.classList.add('active');
+  }
+
+  function closeBooklet() {
+    const modal = document.getElementById('bookletModal');
+    modal.classList.remove('active');
+  }
+
+  function openReferat() {
+    const modal = document.getElementById('referatModal');
+    modal.classList.add('active');
+  }
+
+  function closeReferat() {
+    const modal = document.getElementById('referatModal');
+    modal.classList.remove('active');
+  }
+
+  function downloadPDF() {
+    window.open('img/реферат.pdf', '_blank');
+  }
+
+  function openPresentation() {
+    const modal = document.getElementById('presentationModal');
+    modal.classList.add('active');
+    updateSlideCounter();
+  }
+
+  function closePresentation() {
+    const modal = document.getElementById('presentationModal');
+    modal.classList.remove('active');
+  }
+
+  function updateSlideCounter() {
+    const gallery = document.getElementById('presentationGallery');
+    const slides = gallery.getElementsByTagName('img');
+    const counter = document.getElementById('slideCounter');
+    counter.textContent = `Всього слайдів: ${slides.length}`;
+  }
+
+  function openPDF(pdfPath) {
+    const modal = document.getElementById('pdfModal');
+    const iframe = document.getElementById('pdfViewer');
+    iframe.src = pdfPath;
+    modal.classList.add('active');
+  }
+
+  function closePDF() {
+    const modal = document.getElementById('pdfModal');
+    const iframe = document.getElementById('pdfViewer');
+    modal.classList.remove('active');
+    iframe.src = '';
+  }
+
+  document.getElementById('videoModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeVideo();
+    }
+  });
+
+  document.getElementById('imageModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeImage();
+    }
+  });
+
+  document.getElementById('bookletModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeBooklet();
+    }
+  });
+
+  document.getElementById('referatModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeReferat();
+    }
+  });
+
+  document.getElementById('presentationModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closePresentation();
+    }
+  });
+
+  document.getElementById('pdfModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closePDF();
+    }
+  });
+</script>
+
+</body>
+</html>
